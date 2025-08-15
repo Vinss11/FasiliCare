@@ -1,0 +1,75 @@
+Step server:
+1. buat folder client dan server dengan cara manual atau bisa dengan cara membuka terminal Invertory Apps lalu ketik mkdir client,server
+2. buka terminal folder server, lalu buat file package.json dengan ketik npm init -y
+3. masih di terminal yang sama, lalu install package/library dengan ketik npm install express pg sequelize
+4. masih di terminal server, sekarang install package development dependencies dengan ketik npm install sequelize-cli nodemon --save-dev
+5. lalu di server buat file bernama app.js atau di terminal server ketik code app.js
+6. masukkan kode kedalam app.js lalu buat folder bernama routes dan controllers
+7. setelah memasukkan kode kedalam index.js item.js app.js dan juga itemController.js sekarang jalankan perintah ini di terminal server npx sequelize-cli init
+8. setelah menjalankan perintah npx sequelize-cli init akan muncul folder config, pada config terdapat file yang bernama config.json, didalam file itu ganti username, password, database, dan dialec menjadi:
+  "development": {
+    "username": "postgres",
+    "password": "Admin2003",
+    "database": "item-apps",
+    "host": "127.0.0.1",
+    "dialect": "postgres"
+  },
+9. masukkan perintah berikut ini di dalam terminal server:
+    npx sequelize-cli model:generate --name item --attributes name:string,type:string,price:integer,stock:integer
+10. kita akan create dan migrate databasenya. buka terminal server, jalankan perintah npx sequelize-cli db:create dan npx sequelize-cli db:migration
+11. cek pada DBeaver
+12. tambahkan kode CRUD pada itemController.js 
+13. cek menggunakan postman, tapi jalankan server terlebih dahulu dengan cara buka terminal dan jalankan perintah npm start
+14. sebelum menjalankan npm start coba cek pada bagian package.json, tambahkan ini pada bagian scriptnya "start": "nodemon app.js" sehingga menjadi seperti ini:
+     "scripts": {
+    "start": "nodemon app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+
+
+note:
+dalam npm install express pg sequelize:
+- express: 
+Framework web untuk Node.js.
+Digunakan untuk membuat server backend dengan cepat dan efisien.
+Contoh kegunaan: routing, handling request/response, middleware, dll.
+
+- pg:
+Singkatan dari PostgreSQL.
+Ini adalah PostgreSQL client untuk Node.js.
+Digunakan untuk terhubung dan berkomunikasi dengan database PostgreSQL.
+
+- sequelize:
+ORM (Object Relational Mapping) untuk Node.js.
+Membantu kamu berinteraksi dengan database seperti PostgreSQL (juga bisa MySQL, SQLite, dll) tanpa menulis query SQL mentah.
+Kamu bisa mengelola tabel, relasi, dan data seperti objek JavaScript.
+
+
+Step client:
+1. Buka terminal client
+2. install package react dalam folder client dengan di terminal client ketik npx create-react-app . (pale titik)
+3. install axios untuk consume API dan juga sweetalert2 dengan ketik npm install axios sweetalert2
+4. intall bootstrap juga di client dengan cara ketik npm install bootstrap
+5. setelah install bootstrap jangan lupa untuk import bootstrap dengan ketik import 'bootstrap/dist/css/bootstrap.min.css';  (contoh ini terdapat pada client/src/app.js)
+6. happy coding
+
+jika sudah melakukan coding pada kedua sisi server dan juga client coba test di frontend apakah bisa mengambil data dari server jika tidak bisa padahal code sudah benar ikuti ini:
+1. buka terminal server, matikan server terlebih dahulu. jika sudah kita akan install cors dengan cara ketik npm install cors
+2. jika sudah buka file app.js dan tambahkan ini const cors = require("cors"); app.use(cors()); (cek app.js di server)
+
+
+
+Creating new database: 
+creating name, data type:
+npx sequelize-cli model:generate --name (insert database name) --attributes email:string,username:string,password:string
+
+migrate:
+npx sequelize-cli db:migrate
+
+admin email
+adminhytam@gmail.com
+QtyRtu4K
+
+
+masuk ke login admin
+http://localhost:3001/admin-login
